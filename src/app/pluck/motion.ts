@@ -310,10 +310,17 @@ export function mountPluck(root: HTMLElement): () => void {
         }
         const e = ease(a);
         const clear = intro.offsetTop + intro.offsetHeight + 104;
-        const restX = vw * (Number(scene.dataset.x) || 0.07);
+        let restX = vw * (Number(scene.dataset.x) || 0.07);
         let restY = Math.max(vh * (Number(scene.dataset.y) || 0.6), clear);
         let restR = Number(scene.dataset.r) || -17;
         let restZ = Number(scene.dataset.z) || 1.18;
+        /* A phone on its side: a small object to the right of the words */
+        if (vh < 520 && vw > vh) {
+          restX = vw * 0.5;
+          restY = vh * 0.62;
+          restR = -17;
+          restZ = Math.min(restZ, (vw * 0.46) / object.offsetWidth);
+        }
         /* Upright screens: lie across the gap between the intro and the title, so the whole object shows */
         if (vh > vw) {
           const title = opening.lastElementChild as HTMLElement;

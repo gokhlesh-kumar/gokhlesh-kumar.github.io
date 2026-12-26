@@ -8,12 +8,6 @@
   /* header */
   .brand { font: var(--w) 1.2rem/1 var(--f-d); letter-spacing: -.03em; white-space: nowrap; min-height: 44px; }
   .nav .btn { flex: none; min-height: 44px; padding: 0 22px; }
-  .menu { display: none; margin-left: auto; }
-  .menu_b { min-height: 44px; padding: 0 12px; font-weight: 600; font-size: 16px; }
-  .nav .menu_l:not([hidden]) { display: block; }
-  .menu_l { position: absolute; left: 16px; right: 16px; top: calc(100% + 8px); padding: 10px; border-radius: 20px; background: #fff; color: var(--title); box-shadow: 0 20px 50px #04181d40; }
-  .menu_l button { width: 100%; min-height: 46px; padding: 0 14px; text-align: left; font: 600 1.1rem/1 var(--f-d); border-radius: 12px; }
-  .menu_l button:active { background: var(--paper); }
 
   /* 1 opening */
   .hero { margin-top: calc(var(--bar) * -1); }
@@ -125,10 +119,8 @@
     .sl_d, .sl.on .sl_d { position: static; width: auto; gap: 0; margin-top: 4px; opacity: 1; visibility: visible; translate: none; transition: none; }
     .sl_d strong { display: none; }
     .sl_d span::after { scale: var(--v) 1; }
-    .menu { display: block; }
-    .nav { gap: 8px; }
-    .nav .btn { margin-left: 0; padding: 0 16px; }
-    .hero h1 { font-size: min(17vw, 13vh); bottom: 4vh; }
+    .nav .btn { display: none; }
+    .hero h1 { font-size: min(17vw, 13vh); }
     .draw_f:nth-child(3) img { object-position: 66% 50%; }
     .draw_f:nth-child(5) img { object-position: 58% 50%; }
     .scat ul { row-gap: 74px; }
@@ -141,11 +133,17 @@
     .close { gap: 40px; font-size: 27vw; }
     .close > a { text-align: right; }
   }
+  /* the floating bar (dock/) sits in the bottom right corner: 58px high, 9px in from the frame */
+  @media (max-width: 767px) {
+    .hero h1 { bottom: calc(var(--gap) + 86px); }
+    &.mo .draw_c { right: calc(var(--gap) + 82px); }
+    &.mo .trip_r { right: calc(var(--gap) + 90px); }
+    .end { padding-bottom: 96px; }
+  }
+  @media (max-width: 767px) and (max-height: 520px) { &.mo .hero h1 { bottom: 4vh; right: 235px; font-size: 11vh; } }
+  @media (max-width: 480px) { &.mo .trip_r button:not([aria-current]) b { opacity: 0; } }
   @media (max-width: 389px) {
     .brand { font-size: 1.02rem; }
-    .nav { gap: 2px; }
-    .menu_b { padding: 0 8px; font-size: 15px; }
-    .nav .btn { padding: 0 13px; font-size: 14.5px; }
         .arrows { gap: 4px; }
     .arrows .mono { white-space: nowrap; }
   }

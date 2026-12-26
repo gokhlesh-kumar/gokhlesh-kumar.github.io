@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { AREAS, CONTACTS, FAQ, FEATURES, LINKS, NAV, PLAYGROUND, RESEARCH, STATS } from "../home/content";
 import { yearsOfExperience } from "../experience";
 import { mountPluck } from "./motion";
+import Dock from "./dock/Dock";
 import How from "./how/How";
 import Trip from "./trip/Trip";
 import "./pluck.css";
@@ -48,40 +49,6 @@ function Arrows({ what }: { what: string }) {
   );
 }
 
-function PhoneMenu() {
-  const [open, setOpen] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const close = () => setOpen(false);
-    const key = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      close();
-      button.current?.focus();
-    };
-    addEventListener("keydown", key);
-    addEventListener("scroll", close, { passive: true });
-    return () => {
-      removeEventListener("keydown", key);
-      removeEventListener("scroll", close);
-    };
-  }, [open]);
-  return (
-    <div className="menu">
-      <button ref={button} type="button" className="menu_b" aria-expanded={open} aria-controls="pk-menu" onClick={() => setOpen(!open)}>
-        {open ? "Close" : "Menu"}
-      </button>
-      <ul id="pk-menu" className="menu_l" hidden={!open}>
-        {NAV.map((n) => (
-          <li key={n.id}>
-            <button type="button" onClick={() => { setOpen(false); goTo(n.id); }}>{n.label}</button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 function Header() {
   return (
     <header className="nav top over-night">
@@ -89,7 +56,6 @@ function Header() {
       <nav aria-label="Main">
         <ul>{NAV.slice(0, 4).map((n) => <li key={n.id}><button type="button" onClick={() => goTo(n.id)}>{n.label}</button></li>)}</ul>
       </nav>
-      <PhoneMenu />
       <button type="button" className="btn" onClick={() => goTo("contact")}>Get in touch</button>
     </header>
   );
@@ -284,6 +250,7 @@ export default function PluckApp() {
         <Playground />
       </main>
       <Ending />
+      <Dock goTo={goTo} img={img} />
       <div className="cur-l" aria-hidden="true" />
     </div>
   );
