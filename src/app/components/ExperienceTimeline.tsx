@@ -43,25 +43,30 @@ const experiences = [
   },
 ];
 
-export function ExperienceTimeline() {
+export function ExperienceTimeline({
+  variant = "page",
+}: { variant?: "page" | "panel" } = {}) {
+  const isPanel = variant === "panel";
   return (
     <section
-      id="experience"
-      className="relative overflow-x-hidden section-padding"
+      {...(isPanel ? {} : { id: "experience" })}
+      className={isPanel ? "relative" : "relative overflow-x-hidden section-padding"}
     >
       {/* Background Blob */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-3xl opacity-20 max-w-[100vw]"
-        style={{ background: "var(--blob-blue)" }}
-      />
+      {!isPanel && (
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-3xl opacity-20 max-w-[100vw]"
+          style={{ background: "var(--blob-blue)" }}
+        />
+      )}
 
-      <div className="relative z-10 section-container max-w-5xl">
+      <div className={isPanel ? "relative z-10 w-full" : "relative z-10 section-container max-w-5xl"}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className={isPanel ? "text-center mb-8" : "text-center mb-16"}
         >
           <h2
             className="section-heading font-bold mb-4"
@@ -76,16 +81,18 @@ export function ExperienceTimeline() {
 
         <div className="relative">
           {/* Timeline Line */}
-          <div
-            className="absolute left-4 md:left-8 lg:left-1/2 top-0 bottom-0 w-0.5"
-            style={{
-              background:
-                "linear-gradient(180deg, var(--accent-teal), var(--accent-blue), var(--accent-purple))",
-            }}
-          />
+          {!isPanel && (
+            <div
+              className="absolute left-4 md:left-8 lg:left-1/2 top-0 bottom-0 w-0.5"
+              style={{
+                background:
+                  "linear-gradient(180deg, var(--accent-teal), var(--accent-blue), var(--accent-purple))",
+              }}
+            />
+          )}
 
           {/* Experience Items */}
-          <div className="space-y-12">
+          <div className={isPanel ? "space-y-6" : "space-y-12"}>
             {experiences.map((exp, index) => {
               const isEven = index % 2 === 0;
               return (
@@ -95,23 +102,38 @@ export function ExperienceTimeline() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.2 }}
-                  className={`relative flex items-center flex-col lg:flex-row gap-8 ${!isEven ? "lg:flex-row-reverse" : ""}`}
+                  className={
+                    isPanel
+                      ? "relative flex items-center flex-col gap-6"
+                      : `relative flex items-center flex-col lg:flex-row gap-8 ${!isEven ? "lg:flex-row-reverse" : ""}`
+                  }
                 >
                   {/* Timeline Dot */}
-                  <div
-                    className="absolute left-4 md:left-8 lg:left-1/2 lg:-translate-x-1/2 w-4 h-4 rounded-full"
-                    style={{
-                      background: "var(--accent-teal)",
-                      boxShadow: "0 0 20px var(--accent-teal-glow)",
-                    }}
-                  />
+                  {!isPanel && (
+                    <div
+                      className="absolute left-4 md:left-8 lg:left-1/2 lg:-translate-x-1/2 w-4 h-4 rounded-full"
+                      style={{
+                        background: "var(--accent-teal)",
+                        boxShadow: "0 0 20px var(--accent-teal-glow)",
+                      }}
+                    />
+                  )}
 
                   {/* Spacer for alternating layout */}
-                  <div className="hidden lg:block w-full lg:w-[calc(50%-2rem)]"></div>
+                  {!isPanel && <div className="hidden lg:block w-full lg:w-[calc(50%-2rem)]"></div>}
 
                   {/* Content Card */}
                   <div
-                    className={`glass rounded-3xl p-6 md:p-8 w-full lg:w-[calc(50%-2rem)] hover:shadow-xl transition-all group ${isEven ? "ml-12 md:ml-16 lg:ml-0 lg:mr-auto" : "ml-12 md:ml-16 lg:ml-auto lg:mr-0"}`}
+                    onMouseMove={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                      e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+                    }}
+                    className={
+                      isPanel
+                        ? "glass spotlight-card rounded-3xl p-6 w-full"
+                        : `glass spotlight-card rounded-3xl p-6 md:p-8 w-full lg:w-[calc(50%-2rem)] hover:shadow-xl transition-all group ${isEven ? "ml-12 md:ml-16 lg:ml-0 lg:mr-auto" : "ml-12 md:ml-16 lg:ml-auto lg:mr-0"}`
+                    }
                   >
                     <div className="flex items-start justify-between mb-4">
                       <div>

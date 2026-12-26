@@ -47,7 +47,7 @@ const skillCategories = [
   {
     title: 'Real-time Systems',
     icon: Zap,
-    color: 'var(--accent-teal)',
+    color: 'var(--accent-amber)',
     skills: [
       { name: 'WebSocket', level: 90 },
       { name: 'Socket.io', level: 85 },
@@ -86,33 +86,41 @@ const softSkills = [
   { icon: Code2, title: 'Code Review & Mentoring' },
 ];
 
-export function SkillsSection() {
+export function SkillsSection({
+  variant = "page",
+}: { variant?: "page" | "panel" } = {}) {
+  const isPanel = variant === "panel";
   return (
-    <section className="relative py-24 px-4 sm:px-6 overflow-x-hidden">
+    <section className={isPanel ? "relative" : "relative py-24 px-4 sm:px-6 overflow-x-hidden"}>
       {/* Background Blobs */}
-      <div className="absolute top-1/4 left-0 w-96 h-96 rounded-full blur-3xl opacity-20 max-w-[100vw]" style={{ background: 'var(--blob-blue)' }} />
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 rounded-full blur-3xl opacity-20 max-w-[100vw]" style={{ background: 'var(--blob-purple)' }} />
-      
-      <div className="relative z-10 max-w-7xl mx-auto">
+      {!isPanel && (
+        <>
+          <div className="absolute top-1/4 left-0 w-96 h-96 rounded-full blur-3xl opacity-20 max-w-[100vw]" style={{ background: 'var(--blob-blue)' }} />
+          <div className="absolute bottom-1/4 right-0 w-96 h-96 rounded-full blur-3xl opacity-20 max-w-[100vw]" style={{ background: 'var(--blob-purple)' }} />
+        </>
+      )}
+
+      <div className={isPanel ? "relative z-10 w-full" : "relative z-10 max-w-7xl mx-auto"}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className={isPanel ? "text-center mb-6" : "text-center mb-16"}
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
+          <h2 className={isPanel ? "text-2xl font-bold mb-2" : "text-3xl md:text-4xl lg:text-5xl font-bold mb-4"} style={{ color: 'var(--text-primary)' }}>
             Skills & Expertise
           </h2>
-          <p className="text-lg md:text-xl" style={{ color: 'var(--text-secondary)' }}>
+          <p className={isPanel ? "text-base" : "text-lg md:text-xl"} style={{ color: 'var(--text-secondary)' }}>
             Continuously evolving with the latest technologies
           </p>
         </motion.div>
 
-        {/* Technical Skills */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        {/* Technical Skills - Bento Grid */}
+        <div className={isPanel ? "grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8" : "grid grid-cols-1 md:grid-cols-4 gap-6 mb-16"}>
           {skillCategories.map((category, index) => {
             const Icon = category.icon;
+            const isFeatured = index < 2;
             return (
               <motion.div
                 key={category.title}
@@ -120,7 +128,18 @@ export function SkillsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="glass rounded-3xl p-6 hover:shadow-xl transition-all"
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                  e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+                }}
+                className={
+                  isPanel
+                    ? "glass spotlight-card rounded-3xl p-6 hover:shadow-xl transition-all"
+                    : `glass spotlight-card rounded-3xl p-6 hover:shadow-xl transition-all ${
+                        isFeatured ? "md:col-span-2" : "md:col-span-2 lg:col-span-1"
+                      }`
+                }
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div 
@@ -173,10 +192,10 @@ export function SkillsSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h3 className="text-2xl font-bold text-center mb-8" style={{ color: 'var(--text-primary)' }}>
+          <h3 className={isPanel ? "text-lg font-bold text-center mb-4" : "text-2xl font-bold text-center mb-8"} style={{ color: 'var(--text-primary)' }}>
             Additional Strengths
           </h3>
-          <div className="grid md:grid-cols-4 gap-6">
+          <div className={isPanel ? "grid grid-cols-2 gap-4" : "grid md:grid-cols-4 gap-6"}>
             {softSkills.map((skill, index) => {
               const Icon = skill.icon;
               return (

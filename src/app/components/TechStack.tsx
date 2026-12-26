@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 
-const techStack = [
+const techStackRow1 = [
   "React Native",
   "Swift",
   "Kotlin",
@@ -9,6 +9,9 @@ const techStack = [
   "GraphQL",
   "Firebase",
   "WebSocket",
+];
+
+const techStackRow2 = [
   "Redux",
   "Architecture",
   "Zustand",
@@ -20,16 +23,41 @@ const techStack = [
   "Detox",
 ];
 
-export function TechStack() {
+function MarqueeRow({ items, reverse }: { items: string[]; reverse?: boolean }) {
+  const doubled = [...items, ...items];
   return (
-    <section id="tech" className="relative overflow-x-hidden section-padding">
-      <div className="relative z-10 section-container">
+    <div className="overflow-hidden">
+      <div className="marquee-track" {...(reverse ? { "data-reverse": true } : {})}>
+        {doubled.map((tech, index) => (
+          <span
+            key={`${tech}-${index}`}
+            className="glass rounded-full px-5 py-2.5 text-sm font-medium cursor-default mx-1.5 shrink-0"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function TechStack({
+  variant = "page",
+}: { variant?: "page" | "panel" } = {}) {
+  const isPanel = variant === "panel";
+  return (
+    <section
+      {...(isPanel ? {} : { id: "tech" })}
+      className={isPanel ? "relative" : "relative overflow-x-hidden section-padding"}
+    >
+      <div className={isPanel ? "relative z-10 w-full" : "relative z-10 section-container"}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-10"
+          className={isPanel ? "text-center mb-6" : "text-center mb-10"}
         >
           <h2
             className="section-heading font-bold mb-4"
@@ -42,21 +70,9 @@ export function TechStack() {
           </p>
         </motion.div>
 
-        <div className="flex flex-wrap justify-center gap-3">
-          {techStack.map((tech, index) => (
-            <motion.span
-              key={tech}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              whileHover={{ scale: 1.05 }}
-              className="glass rounded-full px-5 py-2.5 text-sm font-medium cursor-default"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              {tech}
-            </motion.span>
-          ))}
+        <div className="space-y-4">
+          <MarqueeRow items={techStackRow1} />
+          <MarqueeRow items={techStackRow2} reverse />
         </div>
       </div>
     </section>

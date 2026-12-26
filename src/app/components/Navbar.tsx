@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X } from 'lucide-react';
+import { ThemeToggle } from './ThemeToggle';
 
 interface NavbarProps {
   onContactClick: () => void;
@@ -47,6 +48,12 @@ export function Navbar({ onContactClick }: NavbarProps) {
     { label: 'Contact', id: 'contact' }
   ];
 
+  const openCommandPalette = () => {
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true })
+    );
+  };
+
   return (
     <AnimatePresence>
       {isVisible && (
@@ -84,6 +91,26 @@ export function Navbar({ onContactClick }: NavbarProps) {
                     </button>
                   ))}
                 </div>
+
+                {/* Theme Toggle + Command Palette hint */}
+                <div className="flex items-center gap-2 pl-2 border-l" style={{ borderColor: 'var(--glass-border)' }}>
+                  <ThemeToggle />
+                  <button
+                    onClick={openCommandPalette}
+                    className="glass rounded-full px-2.5 py-1 text-xs font-medium transition-all hover:scale-105 whitespace-nowrap"
+                    style={{ color: 'var(--text-muted)' }}
+                    aria-label="Open command palette"
+                  >
+                    ⌘K
+                  </button>
+                  <a
+                    href="#/town"
+                    className="glass rounded-full px-3 py-1 text-xs font-medium transition-all hover:scale-105 whitespace-nowrap"
+                    style={{ color: 'var(--accent-teal)' }}
+                  >
+                    🎮 3D Town
+                  </a>
+                </div>
               </div>
             </div>
           </motion.nav>
@@ -108,13 +135,23 @@ export function Navbar({ onContactClick }: NavbarProps) {
                 </button>
 
                 {/* Mobile Menu Button */}
-                <button
-                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                  className="glass rounded-full p-2"
-                  style={{ color: 'var(--accent-teal)' }}
-                >
-                  {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                </button>
+                <div className="flex items-center gap-2">
+                  <a
+                    href="#/town"
+                    className="glass rounded-full px-2.5 py-1.5 text-xs font-medium whitespace-nowrap"
+                    style={{ color: 'var(--accent-teal)' }}
+                  >
+                    🎮
+                  </a>
+                  <ThemeToggle />
+                  <button
+                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    className="glass rounded-full p-2"
+                    style={{ color: 'var(--accent-teal)' }}
+                  >
+                    {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                  </button>
+                </div>
               </div>
 
               {/* Mobile Menu */}

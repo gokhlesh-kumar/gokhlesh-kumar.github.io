@@ -3,13 +3,29 @@ import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { ResumeModal } from "./components/ResumeModal";
 import { TechStack } from "./components/TechStack";
+import { SkillsSection } from "./components/SkillsSection";
 import { ExperienceTimeline } from "./components/ExperienceTimeline";
 import { FeaturedProjects } from "./components/FeaturedProjects";
 import { ContactSection } from "./components/ContactSection";
 import { CurrentlyBuilding } from "./components/CurrentlyBuilding";
+import { ScrollProgress } from "./components/ScrollProgress";
+import { CommandPalette } from "./components/CommandPalette";
+import { LoadingIntro } from "./components/LoadingIntro";
+import { Toaster } from "./components/ui/sonner";
 
-export default function App() {
+export default function ClassicApp() {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [showIntro, setShowIntro] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  useEffect(() => {
+    if (!showIntro) return;
+    const timeout = setTimeout(() => setShowIntro(false), 1300);
+    return () => clearTimeout(timeout);
+  }, [showIntro]);
 
   // Set page title and favicon
   useEffect(() => {
@@ -78,6 +94,21 @@ export default function App() {
         color: "var(--text-primary)",
       }}
     >
+      {/* Loading Intro */}
+      <LoadingIntro show={showIntro} />
+
+      {/* Scroll Progress Bar */}
+      <ScrollProgress />
+
+      {/* Film Grain Texture */}
+      <div className="grain-overlay" />
+
+      {/* Command Palette (Cmd/Ctrl + K) */}
+      <CommandPalette onOpenResumeModal={handleOpenResumeModal} />
+
+      {/* Toast notifications */}
+      <Toaster />
+
       {/* Navbar - Appears on scroll */}
       <Navbar onContactClick={handleContact} />
 
@@ -95,6 +126,9 @@ export default function App() {
 
       {/* Tech Stack */}
       <TechStack />
+
+      {/* Skills */}
+      <SkillsSection />
 
       {/* Experience Timeline */}
       <ExperienceTimeline />

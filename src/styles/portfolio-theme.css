@@ -34,19 +34,21 @@ body {
 
 :root {
   /* Light Mode Colors */
-  --bg-primary: #fafafa;
+  --bg-primary: #faf9f7;
   --bg-secondary: #ffffff;
   --text-primary: #0a0a0a;
   --text-secondary: #525252;
   --text-muted: #737373;
 
   /* Accent Colors */
-  --accent-teal: #14b8a6;
-  --accent-teal-glow: rgba(20, 184, 166, 0.4);
-  --accent-blue: #3b82f6;
-  --accent-blue-glow: rgba(59, 130, 246, 0.4);
-  --accent-purple: #a855f7;
-  --accent-purple-glow: rgba(168, 85, 247, 0.3);
+  --accent-teal: #06b6a4;
+  --accent-teal-glow: rgba(6, 182, 164, 0.4);
+  --accent-blue: #6366f1;
+  --accent-blue-glow: rgba(99, 102, 241, 0.4);
+  --accent-purple: #c026d3;
+  --accent-purple-glow: rgba(192, 38, 211, 0.3);
+  --accent-amber: #f59e0b;
+  --accent-amber-glow: rgba(245, 158, 11, 0.4);
 
   /* Glassmorphism */
   --glass-bg: rgba(255, 255, 255, 0.7);
@@ -54,38 +56,38 @@ body {
   --glass-shadow: rgba(0, 0, 0, 0.1);
 
   /* Gradient Blobs */
-  --blob-teal: rgba(20, 184, 166, 0.15);
-  --blob-blue: rgba(59, 130, 246, 0.15);
-  --blob-purple: rgba(168, 85, 247, 0.1);
+  --blob-teal: rgba(6, 182, 164, 0.15);
+  --blob-blue: rgba(99, 102, 241, 0.15);
+  --blob-purple: rgba(192, 38, 211, 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Dark Mode Colors */
-    --bg-primary: #0a0a0a;
-    --bg-secondary: #171717;
-    --text-primary: #fafafa;
-    --text-secondary: #d4d4d4;
-    --text-muted: #a3a3a3;
+.dark {
+  /* Dark Mode Colors */
+  --bg-primary: #07080a;
+  --bg-secondary: #101114;
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d4;
+  --text-muted: #a3a3a3;
 
-    /* Accent Colors (brighter in dark mode) */
-    --accent-teal: #2dd4bf;
-    --accent-teal-glow: rgba(45, 212, 191, 0.5);
-    --accent-blue: #60a5fa;
-    --accent-blue-glow: rgba(96, 165, 250, 0.5);
-    --accent-purple: #c084fc;
-    --accent-purple-glow: rgba(192, 132, 252, 0.4);
+  /* Accent Colors (brighter in dark mode) */
+  --accent-teal: #22e6c5;
+  --accent-teal-glow: rgba(34, 230, 197, 0.5);
+  --accent-blue: #818cf8;
+  --accent-blue-glow: rgba(129, 140, 248, 0.5);
+  --accent-purple: #e879f9;
+  --accent-purple-glow: rgba(232, 121, 249, 0.4);
+  --accent-amber: #fbbf24;
+  --accent-amber-glow: rgba(251, 191, 36, 0.4);
 
-    /* Glassmorphism */
-    --glass-bg: rgba(23, 23, 23, 0.6);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --glass-shadow: rgba(0, 0, 0, 0.3);
+  /* Glassmorphism */
+  --glass-bg: rgba(23, 23, 23, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: rgba(0, 0, 0, 0.3);
 
-    /* Gradient Blobs */
-    --blob-teal: rgba(45, 212, 191, 0.12);
-    --blob-blue: rgba(96, 165, 250, 0.12);
-    --blob-purple: rgba(192, 132, 252, 0.08);
-  }
+  /* Gradient Blobs */
+  --blob-teal: rgba(34, 230, 197, 0.12);
+  --blob-blue: rgba(129, 140, 248, 0.12);
+  --blob-purple: rgba(232, 121, 249, 0.08);
 }
 
 /* Glassmorphism Utilities */
@@ -168,4 +170,84 @@ body {
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
+}
+
+/* Film grain overlay - subtle texture across the whole page */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Spotlight card - requires `position: relative; overflow: hidden` on the element,
+   and the element to set --mx/--my custom properties via onMouseMove */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    400px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.06),
+    transparent 40%
+  );
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+:root:not(.dark) .spotlight-card::before {
+  background: radial-gradient(
+    400px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 0.04),
+    transparent 40%
+  );
+}
+
+/* Infinite marquee scroller for tech stack */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-track[data-reverse] {
+  animation-direction: reverse;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respect reduced motion preferences for all new looping effects */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .grain-overlay {
+    opacity: 0.02;
+  }
 }

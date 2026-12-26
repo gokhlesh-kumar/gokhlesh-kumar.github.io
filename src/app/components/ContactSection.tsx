@@ -36,34 +36,39 @@ const contactCards = [
   },
 ];
 
-export function ContactSection() {
+export function ContactSection({
+  variant = "page",
+}: { variant?: "page" | "panel" } = {}) {
+  const isPanel = variant === "panel";
   return (
     <section
-      id="contact"
-      className="relative overflow-x-hidden section-padding"
+      {...(isPanel ? {} : { id: "contact" })}
+      className={isPanel ? "relative" : "relative overflow-x-hidden section-padding"}
     >
       {/* Background Blob */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-3xl opacity-30 max-w-[100vw]"
-        style={{ background: "var(--blob-teal)" }}
-      />
+      {!isPanel && (
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-3xl opacity-30 max-w-[100vw]"
+          style={{ background: "var(--blob-teal)" }}
+        />
+      )}
 
-      <div className="relative z-10 section-container max-w-6xl">
+      <div className={isPanel ? "relative z-10 w-full" : "relative z-10 section-container max-w-6xl"}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className={isPanel ? "text-center mb-8" : "text-center mb-16"}
         >
           <h2
-            className="hero-heading font-bold mb-6"
+            className={isPanel ? "text-2xl font-bold mb-3" : "hero-heading font-bold mb-6"}
             style={{ color: "var(--text-primary)" }}
           >
             Got an idea?
           </h2>
           <p
-            className="section-heading mb-4"
+            className={isPanel ? "text-lg font-medium mb-3" : "section-heading mb-4"}
             style={{ color: "var(--text-primary)" }}
           >
             Let's turn it into a{" "}
@@ -78,7 +83,7 @@ export function ContactSection() {
         </motion.div>
 
         {/* Contact Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div className={isPanel ? "grid sm:grid-cols-2 gap-4 mb-8" : "grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"}>
           {contactCards.map((card, index) => {
             const Icon = card.icon;
             return (
@@ -93,7 +98,12 @@ export function ContactSection() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 whileHover={{ y: -10, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="glass rounded-3xl p-6 transition-all hover:shadow-2xl cursor-pointer group"
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                  e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+                }}
+                className="glass spotlight-card rounded-3xl p-6 transition-all hover:shadow-2xl cursor-pointer group"
               >
                 <div className="text-center space-y-4">
                   {/* Icon */}

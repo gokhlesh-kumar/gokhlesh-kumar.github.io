@@ -1,0 +1,35 @@
+/* How I build: a short strip. The pills stand on its bottom edge; pills.ts moves them. */
+.pk {
+  .how { position: relative; background: var(--soft); }
+  .how_h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 40px; padding: clamp(48px, 5vw, 84px) var(--page) 0; }
+  .how_h h2 { flex: none; }
+  .how_h p { font: 600 clamp(1.25rem, 2.1vw, 2.1rem)/1.2 var(--f-d); letter-spacing: -.02em; color: var(--title); text-align: right; text-wrap: balance; }
+
+  &:not(.mo) .how { padding-bottom: clamp(48px, 5vw, 84px); }
+  &:not(.mo) .how :is(.how_y, .how_h p) { display: none; }
+  &:not(.mo) .how_s { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding: 34px var(--page) 0; }
+  &:not(.mo) .how_s p { margin-top: 8px; line-height: 1.4; }
+
+  &.mo {
+    .how { --pill: clamp(2.1rem, 6vw, 7rem); overflow: clip; padding-bottom: calc(var(--pill) * 3); }
+    .how_h { min-height: calc(clamp(48px, 5vw, 84px) + 5.4vw + 1.2em); }
+    .how_h p { animation: how-in .45s var(--glide); }
+    /* the pills are for eyes and hands; this list is what a screen reader reads */
+    .how_s { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .how_y { position: absolute; inset: 0 var(--gap); pointer-events: none; }
+    .how_y button { position: absolute; left: 0; top: 0; padding: .24em .62em .3em; border-radius: 9em; background: var(--c); color: var(--k); font: 650 var(--pill)/1 var(--f-d); letter-spacing: -.02em; white-space: nowrap; pointer-events: auto; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; will-change: transform; visibility: hidden; }
+    .how.in .how_y button { visibility: visible; }
+    .how_y button:active { cursor: grabbing; }
+    .how_y button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 var(--k); transition: box-shadow .3s; }
+    .how_y [aria-pressed="true"]::after { box-shadow: inset 0 0 0 .06em var(--k); }
+    .how_y :focus-visible { border-radius: 9em; }
+  }
+
+  @media (max-width: 767px) {
+    .how_h { flex-direction: column; justify-content: flex-start; }
+    .how_h p { text-align: left; }
+    &.mo .how { --pill: clamp(1.9rem, 10.4vw, 3.4rem); padding-bottom: calc(var(--pill) * 5.2); }
+    &.mo .how_h { min-height: 172px; }
+  }
+}
+@keyframes how-in { from { opacity: 0; transform: translateY(.5em); } }

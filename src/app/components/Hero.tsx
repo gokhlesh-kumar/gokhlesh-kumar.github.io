@@ -1,5 +1,9 @@
 import { motion } from "motion/react";
 import { FileText, Smartphone, Zap, Activity, Clock } from "lucide-react";
+import { ScrambleText } from "./ScrambleText";
+import { ParticleField } from "./ParticleField";
+import { MagneticButton } from "./MagneticButton";
+import { Counter } from "./Counter";
 
 interface HeroProps {
   onResumeClick: () => void;
@@ -56,6 +60,7 @@ export function Hero({ onResumeClick, onSummaryClick }: HeroProps) {
           className="absolute top-1/2 left-1/2 w-96 h-96 rounded-full blur-3xl"
           style={{ background: "var(--blob-purple)" }}
         />
+        <ParticleField />
       </div>
 
       {/* Content Container */}
@@ -78,10 +83,14 @@ export function Hero({ onResumeClick, onSummaryClick }: HeroProps) {
             className="hero-heading font-bold"
             style={{ color: "var(--text-primary)" }}
           >
-            Building mobile experiences
+            <ScrambleText text="Building mobile experiences" />
             <br />
-            that feel{" "}
-            <span className="gradient-text">fast, fluid, and alive</span>.
+            <ScrambleText text="that feel" delay={500} />{" "}
+            <ScrambleText
+              text="fast, fluid, and alive."
+              className="gradient-text"
+              delay={900}
+            />
           </h1>
 
           {/* Subheading */}
@@ -101,7 +110,7 @@ export function Hero({ onResumeClick, onSummaryClick }: HeroProps) {
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap gap-4">
-            <motion.button
+            <MagneticButton
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => {
@@ -116,8 +125,8 @@ export function Hero({ onResumeClick, onSummaryClick }: HeroProps) {
               }}
             >
               Explore Work
-            </motion.button>
-            <motion.button
+            </MagneticButton>
+            <MagneticButton
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={onResumeClick}
@@ -129,7 +138,7 @@ export function Hero({ onResumeClick, onSummaryClick }: HeroProps) {
               }}
             >
               View Resume
-            </motion.button>
+            </MagneticButton>
           </div>
 
           {/* Instant Credibility Metrics */}
@@ -141,22 +150,30 @@ export function Hero({ onResumeClick, onSummaryClick }: HeroProps) {
           >
             {[
               {
-                label: "8+ Production Apps",
+                value: 8,
+                suffix: "+",
+                label: "Production Apps",
                 Icon: Smartphone,
                 color: "var(--accent-teal)",
               },
               {
-                label: "10K+ Daily Operations Supported",
+                value: 10,
+                suffix: "K+",
+                label: "Daily Operations Supported",
                 Icon: Zap,
                 color: "var(--accent-blue)",
               },
               {
-                label: "60% Performance Optimization",
+                value: 60,
+                suffix: "%",
+                label: "Performance Optimization",
                 Icon: Activity,
                 color: "var(--accent-purple)",
               },
               {
-                label: "2+ Years Production Experience",
+                value: 2,
+                suffix: "+",
+                label: "Years Production Experience",
                 Icon: Clock,
                 color: "var(--text-primary)",
               },
@@ -174,7 +191,7 @@ export function Hero({ onResumeClick, onSummaryClick }: HeroProps) {
                   className="text-[11px] sm:text-xs font-semibold whitespace-nowrap"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  {stat.label}
+                  <Counter value={stat.value} suffix={stat.suffix} /> {stat.label}
                 </span>
               </div>
             ))}
