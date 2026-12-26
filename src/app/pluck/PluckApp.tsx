@@ -163,19 +163,15 @@ function Stack() {
     <section className="sec stack" data-tone="light" data-bar="soft" data-box id="stack" tabIndex={-1}>
       <div className="head"><h2 data-ltr>What I build with</h2><Arrows what="area" /></div>
       <div className="box">
-        {areas.map(([name]) => (
-          <button className="sl" type="button" data-cursor={name} key={name} style={vars({ "--c": AREA_ART[name][1] })}>
+        {areas.map(([name, skills]) => (
+          <button className="sl" type="button" key={name} style={vars({ "--c": AREA_ART[name][1] })}>
             <img src={img(AREA_ART[name][0])} alt="" loading="lazy" width={1100} height={920} />
             <b>{name}</b>
+            <span className="sl_d">
+              <strong aria-hidden="true">{name}</strong>
+              {skills.map(([s, v]) => <span key={s} style={vars({ "--v": v / 100 })}>{s}<i>{v}%</i></span>)}
+            </span>
           </button>
-        ))}
-      </div>
-      <div className="box_p">
-        {areas.map(([name, skills]) => (
-          <div key={name}>
-            <h3>{name}</h3>
-            <ul>{skills.map(([s, v]) => <li key={s} style={vars({ "--v": v / 100 })}><span>{s}</span><span className="mono">{v}%</span></li>)}</ul>
-          </div>
         ))}
       </div>
     </section>

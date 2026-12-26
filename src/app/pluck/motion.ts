@@ -325,7 +325,6 @@ export function mountPluck(root: HTMLElement): () => void {
   for (const host of all("[data-box]")) {
     const box = one(".box", host)!;
     const slices = all(".sl", box);
-    const panels = all(".box_p > *", host);
     const counter = one("[data-count]", host);
     const isRow = () => box.scrollWidth > box.clientWidth + 4;
     let k = -1;
@@ -339,7 +338,6 @@ export function mountPluck(root: HTMLElement): () => void {
           e.classList.toggle("on", j === i);
           e.setAttribute("aria-pressed", String(j === i));
         });
-        panels.forEach((e, j) => e.classList.toggle("on", j === i));
         if (counter) counter.textContent = `${i + 1} / ${slices.length}`;
       }
       if (bring && isRow()) {
