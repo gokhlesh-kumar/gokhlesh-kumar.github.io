@@ -88,9 +88,9 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             {/* Header */}
             <div className="text-center space-y-2">
               <h1 className="text-4xl font-bold">Gokhlesh Kumar</h1>
-              <p className="text-xl" style={{ color: 'var(--accent-teal)' }}>Software Engineer</p>
+              <p className="text-xl" style={{ color: 'var(--accent-teal)' }}>Senior Software Engineer</p>
               <p style={{ color: 'var(--text-secondary)' }}>
-                Mansarovar, Jaipur, Rajasthan, India &nbsp;|&nbsp; gokhleshsn@gmail.com &nbsp;|&nbsp; +91 9667660110
+                Mansarovar, Jaipur, Rajasthan, India &nbsp;|&nbsp; gokhleshns@gmail.com &nbsp;|&nbsp; +91 9667660110
                 <br />
                 linkedin.com/in/gokhlesh-kumar/ &nbsp;|&nbsp; github.com/gokhlesh
               </p>
@@ -100,7 +100,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             <div>
               <h2 className="text-2xl font-bold mb-3 gradient-text">Summary</h2>
               <p style={{ color: 'var(--text-secondary)', lineHeight: '1.8' }}>
-                Software Engineer specializing in scalable, high-performance mobile apps with deep ownership across
+                Senior Software Engineer specializing in scalable, high-performance mobile apps with deep ownership across
                 Android &amp; iOS. Experienced in complex state management, real-time systems, performance
                 optimization, and production deployments for 8+ enterprise and consumer apps.
               </p>
@@ -111,7 +111,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               <h2 className="text-2xl font-bold mb-4 gradient-text">Work Experience</h2>
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-bold">Software Engineer</h3>
+                  <h3 className="text-xl font-bold">Senior Software Engineer</h3>
                   <p style={{ color: 'var(--accent-teal)' }}>Softsensor.ai, Jaipur &nbsp;|&nbsp; Aug 2023 - Present</p>
                   <ul className="mt-2 space-y-1 list-disc list-inside" style={{ color: 'var(--text-secondary)' }}>
                     <li>Own end-to-end development of multiple React Native applications used in production across Android and iOS.</li>

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { AREAS, CONTACTS, FAQ, FEATURES, LINKS, NAV, PLAYGROUND, RESEARCH, STATS } from "../home/content";
+import { yearsOfExperience } from "../experience";
 import { mountPluck } from "./motion";
 import How from "./how/How";
 import Trip from "./trip/Trip";
@@ -17,7 +18,6 @@ const AREA_ART: Record<string, [string, string]> = {
   State: ["s_state", "#5c4bb0"],
   Tooling: ["s_tool", "#c0442a"],
 };
-const PLAY_ART = ["town", "fractal", "tree"];
 
 const motionAllowed = () =>
   !/[?&]motion=off/.test(location.search) && matchMedia("(prefers-reduced-motion: no-preference)").matches;
@@ -95,13 +95,23 @@ function Header() {
   );
 }
 
+/** The pencil. Where a real one is marked "0.7 mm", this one shows years of experience. */
+function Pencil({ className, lazy }: { className: string; lazy?: boolean }) {
+  return (
+    <span className={`pencil ${className}`} aria-hidden="true">
+      <img src={img("stylus")} alt="" loading={lazy ? "lazy" : undefined} width={2600} height={280} />
+      <b>{yearsOfExperience()} yrs</b>
+    </span>
+  );
+}
+
 function Hero() {
   return (
     <section className="scene hero night" id="work" tabIndex={-1} data-draw=".16" data-r="-9" data-y=".52" data-tone="dark" style={vars({ "--len": 620 })}>
       <div className="scene_s">
         <div className="draw_t">
           <div className="ht">
-            <p className="mono">Software Engineer</p>
+            <p className="mono">Senior Software Engineer</p>
             <p>Scalable, high-performance mobile apps with real-time systems, in production on Android and iOS.</p>
             <div className="acts">
               <button type="button" className="btn" onClick={() => goTo("work")}>See the work</button>
@@ -122,7 +132,7 @@ function Hero() {
         <div className="draw_c" aria-hidden="true">
           {FEATURES.map((f) => <p key={f.art}>{f.label}<small>{f.text}</small></p>)}
         </div>
-        <img className="draw_o" src={img("stylus")} alt="" width={2600} height={280} />
+        <Pencil className="draw_o" />
       </div>
     </section>
   );
@@ -131,7 +141,7 @@ function Hero() {
 function About() {
   return (
     <section className="sec about" data-tone="light" id="about" tabIndex={-1}>
-      <h2 className="apart" data-p="1,.3"><span>Software</span><i data-string aria-hidden="true" /><span>engineer</span></h2>
+      <h2 className="apart" data-p="1,.3"><span>Senior</span><i data-string aria-hidden="true" /><span>engineer</span></h2>
       <div className="about_g">
         <p className="lead" data-lit>
           I own end-to-end development of multiple React Native apps for a large-scale delivery management platform: live tracking, in-app chat and AI-based workflows, for drivers and for the admins behind them.
@@ -150,7 +160,7 @@ function Facts() {
     <section className="sec facts" data-tone="light">
       <h2 className="sr">In numbers</h2>
       <div className="scat" data-p="1,-.4">
-        <img className="turn" src={img("stylus")} alt="" loading="lazy" width={2600} height={280} />
+        <Pencil className="turn" lazy />
         <ul>{STATS.map(([label, n]) => <li key={label}><p className="num">{n}</p><p>{label}</p></li>)}</ul>
       </div>
     </section>
@@ -192,25 +202,22 @@ function Research() {
 }
 
 function Playground() {
-  const words = ["Walk", "run", "solve"];
+  const p = PLAYGROUND.find((x) => x.title === "LeetCode")!;
   return (
     <section className="sec play" data-tone="light">
-      <h2 className="sr">Playground</h2>
-      <div className="inl" data-p="1,.35">
-        {PLAYGROUND.map((p, i) => (
-          <span className="inl_g" key={p.title}>
-            <span aria-hidden="true">{words[i]}</span>
-            <a href={p.href} tabIndex={-1} aria-hidden="true" data-cursor={p.cta} {...external(p.href)} style={vars({ "--iw": [1.35, 0.95, 1.15][i] })}>
-              <img src={img(PLAY_ART[i])} alt="" loading="lazy" />
-            </a>
-          </span>
-        ))}
+      <h2 className="inl" data-p="1,.35">
+        <span className="inl_g">
+          Solve
+          <a href={p.href} tabIndex={-1} aria-hidden="true" data-cursor={p.cta} {...external(p.href)} style={vars({ "--iw": 1.15 })}>
+            <img src={img("tree")} alt="" loading="lazy" />
+          </a>
+        </span>
+        <span>puzzles</span>
+      </h2>
+      <div className="play_l">
+        <p>{p.text}</p>
+        <a className="btn btn--line" href={p.href} {...external(p.href)}>LeetCode profile</a>
       </div>
-      <ul className="play_l">
-        {PLAYGROUND.map((p) => (
-          <li key={p.title}><h3>{p.title}</h3><p>{p.text}</p><a className="btn btn--line" href={p.href} {...external(p.href)}>{p.cta}</a></li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -234,13 +241,10 @@ function Ending() {
           </ul>
         </div>
         <p className="apart close" data-p="1,.5"><span>Say</span><i data-string aria-hidden="true" /><a href={LINKS.email}>hello</a></p>
-        <img className="rest" src={img("stylus")} alt="" loading="lazy" width={2600} height={280} />
+        <Pencil className="rest" lazy />
         <div className="base">
-          <p>Gokhlesh Kumar, Software Engineer</p>
+          <p>Gokhlesh Kumar, Senior Software Engineer</p>
           <ul>
-            <li><a href="#/town">3D town</a></li>
-            <li><a href="#/saffron">Dark edition</a></li>
-            <li><a href="#/classic">Classic</a></li>
             <li><button type="button" onClick={() => scrollTo({ top: 0, behavior: "smooth" })}>Back to top</button></li>
           </ul>
         </div>
@@ -255,7 +259,7 @@ export default function PluckApp() {
   const [mo] = useState(motionAllowed);
 
   useLayoutEffect(() => {
-    document.title = "Gokhlesh Kumar | Software Engineer";
+    document.title = "Gokhlesh Kumar | Senior Software Engineer";
     document.documentElement.classList.add("pk-html");
     scrollTo({ top: 0, behavior: "instant" });
     const unmount = mountPluck(root.current!);

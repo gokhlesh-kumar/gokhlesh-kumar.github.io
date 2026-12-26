@@ -327,6 +327,30 @@ html.pk-html body { background: #08262d; }
     overflow: clip;
   }
 
+  /* the pencil: a picture with a live size mark printed on the barrel, in the same ink as the name */
+  .pencil {
+    display: block;
+    position: relative;
+    container-type: inline-size;
+  }
+  .pencil img {
+    width: 100%;
+    height: auto;
+  }
+  .pencil b {
+    position: absolute;
+    left: 79%;
+    top: 48.6%;
+    translate: -50% -50%;
+    padding: .2em 0;
+    font: 650 3.35cqw/1 var(--f-d);
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(#e6e2d3 25%, #cfc9b8 80%);
+    background-clip: text;
+  }
+
   /* drawing scene: the object draws each picture. Without motion it is a plain grid of pictures */
   .draw_f {
     position: relative;

@@ -15,7 +15,7 @@ export function Hero({ delay }: { delay: number }) {
   return (
     <section ref={ref} className="gk-hero">
       <motion.div style={{ opacity }} className="gk-fill"><VeinCanvas gain={1.25} calmCenter /></motion.div>
-      <p className="gk-hero-tag t-md">Gokhlesh Kumar is a software engineer building mobile apps.</p>
+      <p className="gk-hero-tag t-md">Gokhlesh Kumar is a senior software engineer building mobile apps.</p>
       <div className="gk-hero-center">
         <h1 className="t-display"><LineReveal text="Fast, fluid, and alive" delay={delay} /></h1>
         <Pill onClick={() => scrollToId("work")} icon={<ArrowDown size={16} />}>Explore work</Pill>

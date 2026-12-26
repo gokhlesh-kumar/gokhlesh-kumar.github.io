@@ -1,3 +1,5 @@
+import { yearsOfExperience } from "../experience";
+
 export const LINKS = {
   resume: "https://gokhlesh-kumar.github.io/resume",
   email: "mailto:gokhleshns@gmail.com",
@@ -20,7 +22,7 @@ export const STATS = [
   ["Production apps", "8+"],
   ["Daily operations", "10K+"],
   ["Performance gain", "60%"],
-  ["Years in production", "2+"],
+  ["Years of experience", String(yearsOfExperience())],
 ];
 
 export const TOOLS = [
@@ -56,7 +58,7 @@ export const PRINCIPLES = [
 export const STORY = [
   { when: "Aug 2020 – May 2023", title: "B.E. in Computer Science", where: "Chandigarh University, Mohali", text: "Where the foundations were laid, alongside a research internship." },
   { when: "Sep 2021 – May 2022", title: "Research Intern", where: "Samsung R&D Institute, Bangalore", text: "Emotion intelligence and text-based personality profiling, using LSTM, RNN and SVM models." },
-  { when: "Aug 2023 – Present", title: "Software Engineer", where: "Softsensor.ai, Jaipur", text: "End-to-end ownership of multiple React Native apps for a large-scale delivery management platform." },
+  { when: "Aug 2023 – Present", title: "Senior Software Engineer", where: "Softsensor.ai, Jaipur", text: "End-to-end ownership of multiple React Native apps for a large-scale delivery management platform." },
   { when: "Right now", title: "Real-time delivery systems", where: "At production scale", text: "Focused on React Native performance, AI-based damage detection and live operations." },
 ];
 

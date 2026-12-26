@@ -15,7 +15,7 @@ export default function HomeApp() {
   useSmoothScroll();
 
   useEffect(() => {
-    document.title = "Gokhlesh Kumar | Software Engineer";
+    document.title = "Gokhlesh Kumar | Senior Software Engineer";
     document.documentElement.classList.add("gk-html");
     window.scrollTo(0, 0);
     sessionStorage.setItem(SEEN_KEY, "1");

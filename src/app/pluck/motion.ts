@@ -311,11 +311,23 @@ export function mountPluck(root: HTMLElement): () => void {
         const e = ease(a);
         const clear = intro.offsetTop + intro.offsetHeight + 104;
         const restX = vw * (Number(scene.dataset.x) || 0.07);
-        const restY = Math.max(vh * (Number(scene.dataset.y) || 0.6), clear);
+        let restY = Math.max(vh * (Number(scene.dataset.y) || 0.6), clear);
+        let restR = Number(scene.dataset.r) || -17;
+        let restZ = Number(scene.dataset.z) || 1.18;
+        /* Upright screens: lie across the gap between the intro and the title, so the whole object shows */
+        if (vh > vw) {
+          const title = opening.lastElementChild as HTMLElement;
+          const top = intro.offsetTop + intro.offsetHeight, room = title.offsetTop - top;
+          const wide = vw * 0.93 - restX, thick = wide * 0.12;
+          const tilt = clamp(Math.atan2(room - thick - 44, wide), 0.12, 0.66);
+          restR = (-tilt * 180) / Math.PI;
+          restZ = Math.min(restZ, wide / Math.cos(tilt) / object.offsetWidth);
+          restY = top + room / 2 + (wide * Math.tan(tilt)) / 2;
+        }
         const tx = mix(restX, rx, e).toFixed(1);
         const ty = (mix(restY, ry, e) - object.offsetHeight / 2).toFixed(1);
-        const turn = mix(Number(scene.dataset.r) || -17, r, e).toFixed(2);
-        const zoom = mix(Number(scene.dataset.z) || 1.18, 1, e).toFixed(3);
+        const turn = mix(restR, r, e).toFixed(2);
+        const zoom = mix(restZ, 1, e).toFixed(3);
         object.style.transform = `translate(${tx}px,${ty}px) rotate(${turn}deg) scale(${zoom})`;
       }, 0.13);
     }
@@ -434,7 +446,7 @@ export function mountPluck(root: HTMLElement): () => void {
   addEventListener("resize", refresh, { signal });
   addEventListener("load", refresh, { signal });
   document.fonts?.ready.then(() => { if (!signal.aborted) refresh(); });
-  root.querySelector<HTMLImageElement>(".draw_o")?.addEventListener("load", refresh, { signal });
+  root.querySelector<HTMLImageElement>(".draw_o img")?.addEventListener("load", refresh, { signal });
   wake();
 
   return () => {

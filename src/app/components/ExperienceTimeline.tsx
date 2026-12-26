@@ -4,7 +4,7 @@ import { Calendar, TrendingUp, Users, Zap } from "lucide-react";
 const experiences = [
   {
     company: "Softsensor.ai, Jaipur",
-    role: "Software Engineer",
+    role: "Senior Software Engineer",
     period: "Aug 2023 - Present",
     metrics: [
       { icon: Users, label: "8+ production apps", color: "var(--accent-teal)" },

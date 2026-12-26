@@ -4,6 +4,7 @@ import { ScrambleText } from "./ScrambleText";
 import { ParticleField } from "./ParticleField";
 import { MagneticButton } from "./MagneticButton";
 import { Counter } from "./Counter";
+import { yearsOfExperience } from "../experience";
 
 interface HeroProps {
   onResumeClick: () => void;
@@ -99,10 +100,10 @@ export function Hero({ onResumeClick, onSummaryClick }: HeroProps) {
               className="section-heading font-bold"
               style={{ color: "var(--text-primary)" }}
             >
-              Gokhlesh Kumar — Software Engineer
+              Gokhlesh Kumar — Senior Software Engineer
             </p>
             <p className="body-text" style={{ color: "var(--text-secondary)" }}>
-              Software Engineer specializing in scalable, high-performance
+              Senior Software Engineer specializing in scalable, high-performance
               mobile apps with real-time systems and production deployments
               across Android &amp; iOS.
             </p>
@@ -171,7 +172,7 @@ export function Hero({ onResumeClick, onSummaryClick }: HeroProps) {
                 color: "var(--accent-purple)",
               },
               {
-                value: 2,
+                value: Math.floor(yearsOfExperience()),
                 suffix: "+",
                 label: "Years Production Experience",
                 Icon: Clock,

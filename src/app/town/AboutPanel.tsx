@@ -1,11 +1,12 @@
 import { Smartphone, Zap, Activity, Clock } from "lucide-react";
 import { Counter } from "../components/Counter";
+import { yearsOfExperience } from "../experience";
 
 const STATS = [
   { value: 8, suffix: "+", label: "Production Apps", Icon: Smartphone, color: "var(--accent-teal)" },
   { value: 10, suffix: "K+", label: "Daily Operations Supported", Icon: Zap, color: "var(--accent-blue)" },
   { value: 60, suffix: "%", label: "Performance Optimization", Icon: Activity, color: "var(--accent-purple)" },
-  { value: 2, suffix: "+", label: "Years Production Experience", Icon: Clock, color: "var(--text-primary)" },
+  { value: Math.floor(yearsOfExperience()), suffix: "+", label: "Years Production Experience", Icon: Clock, color: "var(--text-primary)" },
 ];
 
 export function AboutPanel() {
@@ -16,10 +17,10 @@ export function AboutPanel() {
           Gokhlesh Kumar
         </h3>
         <p className="text-sm font-medium mb-3" style={{ color: "var(--accent-teal)" }}>
-          Software Engineer
+          Senior Software Engineer
         </p>
         <p style={{ color: "var(--text-secondary)", lineHeight: "1.7" }}>
-          Software Engineer specializing in scalable, high-performance mobile apps
+          Senior Software Engineer specializing in scalable, high-performance mobile apps
           with real-time systems and production deployments across Android &amp; iOS.
         </p>
       </div>
