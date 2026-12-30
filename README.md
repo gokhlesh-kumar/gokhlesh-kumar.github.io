@@ -20,7 +20,7 @@ React 18, TypeScript, Vite 6, Tailwind CSS 4 and three.js. The scroll animations
 
 ## Run it locally
 
-You need Node.js 18 or newer.
+You need Node.js 20 or newer. The deploy uses Node.js 24.
 
 ```bash
 npm install
