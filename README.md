@@ -29,7 +29,7 @@ npm run dev
 
 Vite prints the local address, usually http://localhost:5173.
 
-`npm run build` creates the production site in `dist/`.
+`npm run build` creates the production site in `dist/`, and `npm run typecheck` checks the TypeScript.
 
 ## Where things are
 

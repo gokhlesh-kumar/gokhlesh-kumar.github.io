@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { motion, useMotionValue, useSpring, type TargetAndTransition } from "motion/react";
 import type { ReactNode, MouseEvent } from "react";
 
 interface MagneticButtonProps {
@@ -11,8 +11,8 @@ interface MagneticButtonProps {
   target?: string;
   rel?: string;
   strength?: number;
-  whileHover?: Record<string, unknown>;
-  whileTap?: Record<string, unknown>;
+  whileHover?: TargetAndTransition;
+  whileTap?: TargetAndTransition;
 }
 
 export function MagneticButton({
